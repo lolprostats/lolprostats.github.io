@@ -32,7 +32,9 @@ Tick items as they're finished (`- [x]`). Do them in order. Update the Status se
 - A player's role in `teams.json` comes from their player file (latest role), so the rare role swap is counted under the newer role.
 
 **Next session: do exactly this**
-1. Phase 9, one item at a time. The keepalive item stays open until its first empty commit (after 45 quiet days)
+1. Build Phase 9 item 1 from the plan in PROGRESS.md
+
+The keepalive item stays open until its first empty commit (after 45 quiet days).
 
 ## Phase 0 — Setup
 - [x] Create a GitHub account (if needed) and a **public** repo (free GitHub Pages needs public)
@@ -204,6 +206,90 @@ Was planned as a separate Projection page; built as a player-page tab instead, a
 
 ## Phase 9 — Polish
 - [ ] Merge players whom Oracle's Elixir gives two ids (Taeyoon, Kratos, Vox, advance...), using `leaguepedia_map.json`. Look at each two-real-id case first (`Charm` may be two people). Owner's decision 2026-12-21: not before Phase 9
+
+  **Approved plan (2026-12-26), not built yet.**
+
+  **Context**
+
+  Oracle's Elixir sometimes gives one person two ids, so the site shows them as two players, each with only part of their games (Taeyoon: 140 games on one page, 125 on the other). Goal: one page per person, without ever joining two different people.
+
+  `leaguepedia_map.json` can't be used as it is: it keeps only one id per Leaguepedia player, so the second id isn't in it. I found the second ids by asking Leaguepedia who played in the exact games (read-only, nothing saved).
+
+  **The two-real-id cases (checked 2026-12-26)**
+
+  In all of these the two ids never appear in the same game. For pairs 1-12, Leaguepedia gives **every** game of both ids to one player page (one exception: a Saber game from 2025-12-15 that Leaguepedia doesn't have).
+
+  "Main id" = the one the map already uses, so new Leaguepedia games land there by themselves.
+
+  | # | Player | Second id (goes away) | Main id (stays) | Verdict |
+  |---|---|---|---|---|
+  | 1 | Taeyoon | `oe:player:952237fce714ed1eca8ded17523bee9`: 140 games. Team WE, NS RedForce (KeSPA Cup). 2025-01-18 to 2025-12-11 | `oe:player:4047b7fecd736a6924aa13b05f42897`: 125 games. NS RedForce, BNK FEARX. 2026-01-15 to 2026-10-17 | Same |
+  | 2 | Kratos | `oe:player:fa6ab005227d25bf19d02ca58f00cab`: 52. MGN Vikings (51), MVK (1). 2025-01-17 to 2025-05-30, and 2026-04-11 | `oe:player:75019a36fdf85666fbd9396ae4fc7ec`: 118. MGN Vikings, MVK, Vietnam. 2025-07-26 to 2026-10-18 | Same. The other "KRATOS" (Brazil, CD) is someone else and stays separate |
+  | 3 | Vox | `oe:player:ae1fda904e6a2f592e9054e5644c7ea`: 48. NS RedForce Academy. 2025-09-20 to 2025-11-08 | `oe:player:baf069ea8ce565674e2bff0c0f0a069`: 27. NS RedForce Academy (2), VARREL YOUTH (25). 2025-09-27 to 2026-04-19 | Same |
+  | 4 | advance | `oe:player:0a86dddc699c7e6fe7f1e43153a5cbe`: 22. New Meta. 2026-01-31 to 2026-03-08 | `oe:player:ec32405553073660d757af1100d45b7`: 33. New Meta. 2026-02-23 to 2026-06-03 | Same. Dates overlap, but the ids take turns by day |
+  | 5 | Bruce | `oe:player:4be90ed9c41356ec34247e49aec714a`: 2. FENNEL. 2026-04-30 | `oe:player:841a33657841e55eb6b68b86de53af9`: 113. Burning Core Toyama, FENNEL. 2025-01-30 to 2026-11-10 | Same |
+  | 6 | Saber | `oe:player:5c168b7c27f077ce0492be203ffb625`: 2. Ultra Prime. 2026-04-15 | `oe:player:da42b9f18367dc6c30476ec117c29de`: 99. Ultra Prime. 2025-01-15 to 2026-05-15 | Same |
+  | 7 | FenRir | `oe:player:d384cf5ad7db803f29799f36ebbc3ea`: 2 ("Fenrir"). KT Challengers. 2026-08-13 | `oe:player:655ff5d5e29058249fdf0ab0e1389f8`: 219. KT (all teams). 2025-03-29 to 2026-09-28 | Same |
+  | 8 | koisi | `oe:player:1391e73a69a1595f73789cd6768f3aa`: 1. Spirit Quartz. 2025-01-26 | `oe:player:181a727d0b7341075cf4e347f218b75`: 39. Spirit Quartz, VelbeliKaizokudan, New Meta, NOVEX. 2025-01-25 to 2026-04-11 | Same (both ids played that same day, in different maps) |
+  | 9 | Piero | `oe:player:6dfe7c8d5d0ea9cf3e5424716184cdf`: 1 ("Notorious Piero"). Solary. 2026-07-21 | `oe:player:973547129a691fb61e886add170ac7a`: 245. Karmine Corp Blue, Solary. 2025-01-22 to 2026-10-22 | Same |
+  | 10 | Maru | `oe:player:93f8baf4ad3fc4d4c080e4e7a52c8e7`: 9. Once Upon A Team (3, on 2025-03-25), Lausanne-Sport (6). To 2026-08-02 | `oe:player:884550ac73027b92634756c53b4751b`: 20. Once Upon A Team. 2025-02-11 to 2025-05-06 | **Very likely same.** Leaguepedia says Maru renamed to Lucius, but has no real name for them |
+  | 11 | Charm | `oe:player:730291a6a538066a9e2904b594ea3ba`: 14 ("CHARMANDERBOT"). Zephyr Esport, NL. 2026-04-11 to 2026-05-24 | `oe:player:32ce041007058889bd9ccb8b22ade87`: 12. Lundqvist Lightside, NLC. 2026-07-20 to 2026-08-17 | **Likely same.** Both support, no overlap; Leaguepedia shows one person leaving Zephyr and joining Lundqvist on the same day (2026-07-16). But different names and teams, so Leaguepedia is the only proof |
+  | 12 | Amelia / Birdy | `oe:player:410c10fce2afb0300b4e5ef6ab65221`: 3 ("Birdy"). NS RedForce Academy. 2026-03-21 | `oe:player:93ea6597c3cbd06e93a46b9f5368732`: 48 ("Amelia"). NS RedForce Academy. 2026-03-22 to 2026-05-03 | **Likely same.** Amelia was the only top to join on 2026-03-20, when two others left. But Leaguepedia doesn't list "Birdy" as an old name |
+  | 13 | zaycear / Twendddy | (no merge) zaycear `oe:player:738500b4bfc5420b0c1d138a4f607c7`: 5. Dynasty. 2026-03-31 to 2026-04-14 | (no merge) Twendddy `oe:player:bd188f613b57de66e9a4df5a6867d0c`: 26. Footprint, Dynasty, Zephyr. 2025-04-11 to 2026-08-15 | **TWO PEOPLE, don't merge.** zaycear is French, Twendddy German. Twendddy replaced zaycear at Dynasty, and Oracle's Elixir put Twendddy's first 3 games under zaycear |
+
+  PROGRESS.md's "12" = 1-7 and 9-13. koisi is extra (the sources disagree on the role, so the matching script skipped it).
+
+  Real ids that only looked suspicious and have no second id: F3IV, YamatoCannon, Revolta, tockers.
+
+  **The `name:` ids (no real id, just a name with a team tag, e.g. "NM advance")**
+
+  187 of these are second ids, 1,036 player rows in total. Checked on each one's first and last game:
+  - 186 point to exactly one of our players, and never share a game with them.
+  - **`HM CKZ1` is two people** (Ano in May 2026, Mara in September 2026). Never merge.
+
+  **Decisions (owner, 2026-12-26)**
+
+  - Merge pairs 1-12 (the 9 clear ones, plus Maru, Charm and Amelia / Birdy).
+  - Merge the 186 `name:` ids.
+  - Keep apart: zaycear / Twendddy, and `HM CKZ1`.
+  - Move Twendddy's 3 games off zaycear, all Dynasty, 2026-04-14, top: `LOLTMNT04_156729` (Sion), `LOLTMNT04_156737` (Gnar), `LOLTMNT04_155688` (Rumble). After that zaycear has 2 games and Twendddy 29.
+
+  That is 198 merges: 4,095 player files should become 3,897 on today's data.
+
+  **Steps**
+
+  0. Run step 4's script first, to produce the 186 pairs. This time it checks **every** game of the `name:` ids (about 1,036 rows, 3 questions), not only the first and last. If another one turns out to be two people, it stays out and I tell the owner.
+  1. **`pipeline/merged_players.json`** (new, committed): `{ "merge": { "<second id>": "<main id>" }, "move_games": [{ "game": "<game id>", "from": "<id>", "to": "<id>" }], "keep_apart": [...] }` with only the approved pairs and the 3 games above. `keep_apart` holds zaycear / Twendddy and `HM CKZ1`, with the reason. Separate from `leaguepedia_map.json`, because `match_leaguepedia.py` rewrites that file.
+  2. **`pipeline/merge_players.py`** (new): `merge(players, table)`
+     - replaces `player_id`, recalculates `safe_id` with `clean.make_safe_id`, and uses the main id's newest name (otherwise a page could be titled "NM advance")
+     - if two ids are ever in the same game, that pair is skipped with a loud message, and they stay two players
+     - an id that is no longer in the data is ignored (2025 drops off in 2027)
+     - `move_games` runs first, before the merges: the row of `from` in that game gets the `to` id, its `safe_id` and its newest name. K/D/A, champion, team and the rest of the row stay as they are
+     - a move is skipped with a loud message if the game isn't there, if `from` isn't in that game, or if `to` is already in it. The other moves and merges still run
+  3. **`pipeline/run.py`**: call it right after `new_games.add_new_games`, before series and opponents, so head-to-head and tournaments use the merged id too.
+  4. **`pipeline/analysis/find_double_ids.py`** (new): repeats today's check in a few questions (it asks for one row per player, not whole games). Prints new candidates, never merges by itself. Run it after `match_leaguepedia.py`, about once a split.
+  5. **Tests** (`pipeline/tests/test_merge_players.py`): games join up, name comes from the main id, the opponent's id changes too, same-game pair is skipped, missing id is ignored, a moved game changes only that one row (and the opponent's view of it), a move is skipped with a message in each of the three cases (no such game, `from` not in it, `to` already in it), no id is both a second and a main id, `keep_apart` pairs aren't in `merge`.
+  6. **Docs**: CLAUDE.md (player identity, folder layout, commands) and PROGRESS.md (tick the item, correct the notes).
+
+  No site code changes. Old links to a page that goes away will say "Player not found".
+
+  **Left out on purpose**
+
+  - 11 more `name:` ids where Leaguepedia renamed the page (e.g. "Beanloard" / "Beanlord"): `find_double_ids.py` will list them for a later decision.
+
+  **Verification**
+
+  - `pytest pipeline/tests`; `cd site && npm test`
+  - `python pipeline/run.py`, then `npm run model`. Compare before and after: the total number of player rows and games must be identical, and the number of player files must drop by exactly the number of merges (moving games doesn't change it).
+  - `python pipeline/show_player.py Taeyoon 5`, then in the local site: Taeyoon has 265 games on one page, Kratos 170, Vox 75; zaycear (2 games) and Twendddy (29) still have separate pages; someone's head-to-head against Taeyoon shows one opponent, not two.
+
+  **Notes for building (learned while checking)**
+
+  - `leaguepedia_map.json` has a page-name table only, so "second ids" = ids in our data that no map entry points to. The renamed pages come from Leaguepedia's `PlayerRedirects` table (`AllName`, `OverviewPage`).
+  - One row per player: ask for `RiotPlatformGameId` + `Role` + `Side` and compare the champion. About 480 of these fit in one question, but only when sent as POST (too long for a web address). `leaguepedia.py` uses GET, and `test_leaguepedia.py` fakes `requests.get`.
+  - LPL games have no shared id: pair them by start time (5 minutes either way) + scoreboard, as `match_leaguepedia.py` does.
+  - `run.py` also asks Leaguepedia for new games, so compare before and after the merge inside one run, not against older JSON files.
+
 - [ ] Make the player page's series-view explanation (the paragraph under Show / Count by / Format) collapsible, e.g. a short "What is series view?" toggle, so the top block is shorter in narrow windows
 - [ ] Works well on a phone (tables scroll, tap targets big enough)
 - [ ] Replace the chart's bar tooltips (plain SVG `<title>`, which is slow to appear and doesn't work on a phone) with a custom tooltip that shows right away on hover and opens on tap
