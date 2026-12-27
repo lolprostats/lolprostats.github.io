@@ -1,4 +1,4 @@
-"""Run the whole pipeline: download -> clean -> add new games -> series -> opponents -> JSON.
+"""Run the whole pipeline: download -> clean -> add new games -> merge double ids -> series -> opponents -> JSON.
 
     python pipeline/run.py
 """
@@ -11,6 +11,7 @@ import build
 import clean
 import config
 import download
+import merge_players
 import new_games
 import series
 import years
@@ -21,6 +22,7 @@ def main() -> None:
     raw = clean.load_raw(list(paths.values()))
     players = clean.clean_players(raw)
     players = new_games.add_new_games(players)  # from Leaguepedia, at most once a day
+    players = merge_players.merge(players, merge_players.load_table())  # one id per person
     players = years.keep_years(players, config.THIS_YEAR)
     print(f"{len(players)} player rows, {players['gameid'].nunique()} games")
     clean.report_leagues(players)

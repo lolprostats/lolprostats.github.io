@@ -64,7 +64,7 @@ The owner is a **beginner**. So:
 - **No outside links on the site**, with one exception: the footer's credits (Oracle's Elixir, Leaguepedia, the CC BY-SA 3.0 licence). Their addresses are in `CREDIT_LINKS` in `site/src/lib/footer.ts`. Never sportsbook links, affiliate codes or ads. `site/scripts/links.test.ts` checks every file of the site and fails on any other link.
 
 ## Key definitions
-- **Player identity:** use `playerid`. If it's empty, fall back to `playername`. Show the player's most recent name. A player may have changed names, but their `playerid` normally stays the same. Known exceptions: Oracle's Elixir gives a few people two ids (e.g. Taeyoon), and they show up as two players.
+- **Player identity:** use `playerid`. If it's empty, fall back to `playername`. Show the player's most recent name. A player may have changed names, but their `playerid` normally stays the same. Oracle's Elixir gives some people two ids (e.g. Taeyoon). `pipeline/merged_players.json` lists the second ids and `merge_players.py` joins them on every run, right after the Leaguepedia games are added. The page keeps the main id and its newest name. Two ids that played in the same game are never joined (loud message instead). The same file moves single games the source gave to the wrong person (`move_games`) and notes who looks like one person but isn't (`keep_apart`). Only add pairs the owner approved.
 - **Leaguepedia games:** the CSVs win when both have a game (same Riot id, or the same two teams starting within 10 minutes). Each run asks again for the last 10 days, at most once per 20 hours. An unknown league or team leaves the game out; an unknown player is kept with the id `lp:<Leaguepedia page name>`. All unknown names are printed. Once `leaguepedia_map.json` knows a name, the stored games pick it up on the next run. Known difference: LPL CS can be 1 off.
 - **Head-to-head opponent:** for a player row, the opponent is the row with the **same `gameid`, same `position`, other `side`**.
 - **Opponent team:** the other `teamname` in the same `gameid`.
@@ -83,14 +83,16 @@ lol-stats/
     history.py         load / save the CSVs and Leaguepedia games in the private repo lol-stats-data
     clean.py           check columns, fix types, drop junk rows
     new_games.py       adds games newer than the CSVs from Leaguepedia; prints unknown names, never guesses
+    merge_players.py   joins players who have two ids, and moves single games filed under the wrong person
+    merged_players.json  the approved list for it: second id → main id, moved games, people to keep apart (edited by hand, committed)
     series.py          group games into series: series id, map number, format (Bo1/Bo3/Bo5)
     years.py           which years the site shows (the oldest one leaves once the new year has enough games)
     build.py           write the JSON files
-    run.py             runs all steps in order (CSVs → clean → add Leaguepedia games → pick years → series → JSON)
+    run.py             runs all steps in order (CSVs → clean → add Leaguepedia games → merge double ids → pick years → series → JSON)
     leaguepedia.py     asks the Leaguepedia API politely (pages of 500, pauses, waits when told to)
     leaguepedia_map.json  Leaguepedia names → our league / team names and player ids (made by match_leaguepedia.py, committed)
     show_player.py     prints a player's last N games from the built JSON (for checking)
-    analysis/          one-off scripts: dispersion.py (is Poisson enough? → no, negative binomial), match_leaguepedia.py (builds leaguepedia_map.json from games both sites have)
+    analysis/          one-off scripts: dispersion.py (is Poisson enough? → no, negative binomial), match_leaguepedia.py (builds leaguepedia_map.json from games both sites have), find_double_ids.py (lists new people with two ids; never merges)
     tests/             pytest + a tiny fixture CSV (a few made-up games)
     requirements.txt
   site/                Vite + React + TypeScript
@@ -138,7 +140,7 @@ Code: `site/src/lib/projection.ts` (one copy of the model, used by the page and 
 - **Series totals**: expected = maps × per-map value; distribution = negative binomial with size maps × r (series). Maps of one series vary together a little, so deaths and CS use a smaller series r. Auto = maps 1+2 for a Bo3, maps 1-3 for a Bo5. Maps 1-3 on a Bo3 shows a warning (map 3 may not be played).
 - **Odds**: American (sign, or 100+) or decimal (1-100). Implied = 1 ÷ decimal. Margin removed by scaling Over and Under to add up to 100%. On a whole-number line, "exactly" is a push, so the model's Over is compared as P(Over) ÷ (1 − P(exactly)).
 - **Verdict**: Lean Over / Lean Under only with an edge of **4 points or more** and **15+ maps** behind the season average (this year's + the previous year's, in the filtered games; older maps don't count); otherwise No Edge with the reason. The sample size is always shown per year, with the newest map's date, and a note says so when there are under 10 maps from the newest year.
-- **Backtest** (`npm run model`): every map since 1 January of the second year on the site (now 2026; the oldest year is only learned from, so the table never empties in January), and every Bo3 / Bo5 series (maps 1+2; maps 1-3 for Bo5), predicted using only earlier days, opponent factors included. Lines = the nearest .5 line ± 2 steps (step ≈ half a standard deviation). Result (22 Dec 2026, 86,607 maps): kills per map Brier 0.181 vs 0.199 for the naive "last 10 hit rate"; the model beats the naive rate for every stat and mode, and predicted 50-60% Over hit 56.6%. No historical odds exist in our data, so it tests the chances, not betting profit.
+- **Backtest** (`npm run model`): every map since 1 January of the second year on the site (now 2026; the oldest year is only learned from, so the table never empties in January), and every Bo3 / Bo5 series (maps 1+2; maps 1-3 for Bo5), predicted using only earlier days, opponent factors included. Lines = the nearest .5 line ± 2 steps (step ≈ half a standard deviation). Result (27 Dec 2026, 87,202 maps): kills per map Brier 0.181 vs 0.199 for the naive "last 10 hit rate"; the model beats the naive rate for every stat and mode, and predicted 50-60% Over hit 56.5%. No historical odds exist in our data, so it tests the chances, not betting profit.
 - The page must say: *"Estimates from past stats, not guarantees. For informational and entertainment purposes only. Not betting advice. 18+."* (top and bottom of the tab)
 
 ## Commands
@@ -151,6 +153,7 @@ python pipeline/history.py save # copy data/ back, commit and upload (normally o
 python pipeline/show_player.py Faker 5   # print a player's last 5 games from the built JSON
 python pipeline/analysis/dispersion.py   # dispersion check (Poisson vs negative binomial)
 python pipeline/analysis/match_leaguepedia.py   # rebuild leaguepedia_map.json, e.g. once a split (~20 min, needs the CSVs)
+python pipeline/analysis/find_double_ids.py     # then this: lists new people with two ids for the owner to judge (~2 min, only prints)
 pytest pipeline/tests
 cd site && npm install
 npm run dev                     # local site at http://localhost:5173/

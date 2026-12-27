@@ -3,7 +3,9 @@
 Tick items as they're finished (`- [x]`). Do them in order. Update the Status section at the end of every session.
 
 ## Status (last updated 2026-12-27)
-**Latest:** The repo moved to the organization `lolprostats` and is now https://github.com/lolprostats/lolprostats.github.io, so the site's address is https://lolprostats.github.io (no `/lol-stats/`). The first "Daily update" run after the move (run #4, 2026-12-27, started with the button) was green and the site works there. The first "Daily update" run on GitHub (2026-12-26, started with the button) passed every step in 2 min 58 s. The fail-on-purpose test (same day) worked: nothing was deployed, the site stayed up, and the owner got an issue and emails. The first run started by the schedule (2026-12-26, before the move) was green too. Not seen yet: the keepalive commit. 88 pytest and 132 Vitest tests pass.
+**Latest:** Phase 9 item 1 is built (2026-12-27): players with two ids are joined into one page, 4,095 → 3,897 player files, with every game and stat line unchanged. 110 pytest and 132 Vitest tests pass.
+
+**Before that:** The repo moved to the organization `lolprostats` and is now https://github.com/lolprostats/lolprostats.github.io, so the site's address is https://lolprostats.github.io (no `/lol-stats/`). The first "Daily update" run after the move (run #4, 2026-12-27, started with the button) was green and the site works there. The first "Daily update" run on GitHub (2026-12-26, started with the button) passed every step in 2 min 58 s. The fail-on-purpose test (same day) worked: nothing was deployed, the site stayed up, and the owner got an issue and emails. The first run started by the schedule (2026-12-26, before the move) was green too. Not seen yet: the keepalive commit.
 
 **Done:** Phase 7 (Line Checker, committed and pushed) = a fifth player-page tab, "Line Checker" (`?tab=line`). New `lib/odds.ts`, `lib/projection.ts`, `lib/teams.ts`, `lib/backtest.ts`, `lib/lineChecker.ts` (all with tests), `components/LineChecker.tsx`, `scripts/model.ts` (`npm run model`: writes `teams.json` + `backtest.json`, ~15 s) and `pipeline/analysis/dispersion.py`. Method and numbers are in CLAUDE.md → "Projection method". Dispersion check: kills, assists and CS are clearly more spread out than Poisson, deaths only a little; the negative binomial won for all four, so it's used for all four. The backtest over 86,537 maps from 2026 beats the naive "last 10 hit rate" for every stat and mode, and predicted 50-60% Over hit 57.0%. The line and both odds are remembered per stat and per number of maps counted, and a line more than 2× or under half the expected value (and 2+ away) shows a "different count?" warning. 119 Vitest and 32 pytest tests pass. Phase 6 (tournament view, committed and pushed) = pipeline `build_tournaments` in `build.py` (+ test), `lib/tournaments.ts` (+ test), `pages/TournamentsPage.tsx`, `pages/TournamentPage.tsx`, a "Tournaments" link in the top bar and a Tournament column in the player games table. 77 Vitest and 32 pytest tests pass. Note: Oracle's Elixir gives some late-2026 events the year 2027 (they list under 2027), and a Worlds "Playoffs" is a separate tournament from the Worlds group stage. Phase 5 (domestic vs international, committed and pushed as 7fb1f53) = new `lib/scope.ts` (+ test) and `components/ScopeSummary.tsx`. A "Games" row (All / Domestic / International) next to Show / Count by / Format filters the games before everything else, so the chart, table, cards, Champions, Head-to-head and Compare (both players) all follow it. The Overview tab starts with a Domestic vs International side-by-side (games, win rate, K/D/A, KDA; every map on record, not affected by the filters) and a warning under 10 international maps (or none). 70 Vitest tests pass. Phases 0, 1, 2, 2.5, 2.6, 3, 4, 4.5 and 4.6 (all committed and pushed). Phase 4.6 (player page tabs) = under the header, Show / Count by / Format and the stat cards (always visible) there are now four tabs: Overview (chart, line, games table), Champions, Head-to-head, Compare. The tab is in the URL (`#/player/faker?tab=h2h`, Overview has no `?tab`), each switch is a history step so Back works, and a tab is built the first time it opens and then only hidden, so the chart line, opponent and compare player survive switching. New `lib/tabs.ts` (+ test), no stats logic changed. 64 Vitest tests pass. Phase 4.5 (compare players, committed and pushed) = new `lib/compare.ts` (pairing bars, warnings, with tests), `components/CompareSection.tsx` (search, side-by-side cards and top champions) and `CompareChart.tsx` (grouped bars). `ChampionSection` now exports `TopChampionCards` and `StatCards` exports `seriesExtraCard`, both reused. 62 Vitest tests pass. Phase 4 (head-to-head, committed) = new `site/src/lib/h2h.ts` + `components/H2HSection.tsx` at the bottom of the player page: opponent dropdown, headline, both players' averages, chart with line, table of every meeting; follows Count by and Format. 56 Vitest tests pass. Phase 3 (champion stats, committed and pushed) = new `site/src/lib/stats.ts` (`championStats`, `sortChampions`, `topChampions`, with tests) and `components/ChampionSection.tsx`: three "Top champions" cards plus a table sortable by games, win rate, kills, assists or KDA with a "Min games" choice (1 / 3 / 5 / 10, default 3; it only filters the table, the top cards always use 3), placed between the chart and the game table. It is built from the same games as the game table, so Show / Count by / Format all apply. 45 Vitest tests pass. Phase 2.6 (series view) = the pipeline now groups games into series (new `pipeline/series.py`) and every game in the player JSON has a `series` object (id, map number, format, maps, wins, losses). The player page has a "Count by" row (Auto / Per map / Maps 1+2 / Maps 1-3 / Full series) and a format filter (All / Bo3 only / Bo5 only); in series modes each bar is one series and Last 5/10/20/All counts series. 32 Vitest tests and 31 pytest tests pass. Phase 2.6 is committed and pushed. Phase 2.5 (visual upgrade) = the player page now has Last 5 / 10 / 20 / All, stat cards (avg K/D/A, KDA, win rate), a bar chart with a stat dropdown and an over/under line (green/red bars, "Over in 7 of 10"), and a table that shows 20 rows at a time with "Show more". No new library: the chart is plain SVG. 18 Vitest tests pass. Phase 2 = the site now has a `HashRouter`, a Home page with a search box (filters `players/index.json` by name and team as you type) and a Player page (header, Last 5 / Last 10 toggle, game table, averages row, loading / not-found / small-sample / partial-data messages). 8 Vitest tests (`cd site && npm test`) and 13 pytest tests pass. Phases 2 and 2.5 are committed and pushed.
 
@@ -32,7 +34,8 @@ Tick items as they're finished (`- [x]`). Do them in order. Update the Status se
 - A player's role in `teams.json` comes from their player file (latest role), so the rare role swap is counted under the newer role.
 
 **Next session: do exactly this**
-1. Build Phase 9 item 1 from the plan in PROGRESS.md
+1. Owner decides on the 10 renamed pages (Phase 9 item 1, "Left for a later decision"). Accepted ones go into `merge` in `pipeline/merged_players.json`
+2. Phase 9 item 2 (collapsible series-view explanation)
 
 The keepalive item stays open until its first empty commit (after 45 quiet days).
 
@@ -151,7 +154,7 @@ Was planned as a separate Projection page; built as a player-page tab instead, a
   - **Teams:** names differ in about 2-5% of rows with a shared id and 8% in LPL (e.g. `Team Gromp` / `Team Gromp (Australian Team)`). The table lists only the ones that differ.
   - **Seen on the way:** 24 `WLDs` games are really the LPL Regional Finals (September 2025 and 2026, LPL teams only). Both sources file them under Worlds, so the site counts them as international. Not changed; decide later.
   - **Notes for step 3:**
-    - Oracle's Elixir gives 12 Leaguepedia players **two real ids** (e.g. Taeyoon: 140 games in 2025 under one, 125 in 2026 under the other; also Kratos, Vox, advance), so the site shows them as two players. About 200 of our 4,095 ids are second ids like this, most of them `name:` ids. The table could be used to merge them; not done. Look at each two-real-id case first: `Charm` may be two different people.
+    - Oracle's Elixir gives 12 Leaguepedia players **two real ids** (e.g. Taeyoon: 140 games in 2025 under one, 125 in 2026 under the other; also Kratos, Vox, advance), so the site shows them as two players. About 200 of our 4,095 ids are second ids like this, most of them `name:` ids. Merged in Phase 9 (2026-12-27).
     - Leaguepedia changes capitals (`SPOOKY` / `Spooky (Miroslav Gochev)`). Owner's decision: don't guess, so another spelling counts as unknown and is printed. Ignoring capitals would be ambiguous for 7 names anyway.
     - Players who rename after the table is made will look new too (idea: Leaguepedia's `PlayerRedirects` table, not tried).
     - In 29 of 28,980 player rows the two sources disagree on the champion for a role (in the cases looked at, two teammates swapped). Those rows are left out of the table on purpose; 5 of our players were never paired.
@@ -205,9 +208,19 @@ Was planned as a separate Projection page; built as a player-page tab instead, a
   - Checked with run #4: green, so the secret `HISTORY_DEPLOY_KEY` and Pages work in the new repo, and the live site works at the new address
 
 ## Phase 9 — Polish
-- [ ] Merge players whom Oracle's Elixir gives two ids (Taeyoon, Kratos, Vox, advance...), using `leaguepedia_map.json`. Look at each two-real-id case first (`Charm` may be two people). Owner's decision 2026-12-21: not before Phase 9
+- [x] Merge players whom Oracle's Elixir gives two ids (Taeyoon, Kratos, Vox, advance...), using `leaguepedia_map.json`. Look at each two-real-id case first (`Charm` may be two people). Owner's decision 2026-12-21: not before Phase 9
 
-  **Approved plan (2026-12-26), not built yet.**
+  **Built 2026-12-27, as planned (plan approved 2026-12-26, kept below).**
+
+  **Result**
+  - Before → after, on the same data: player files 4,095 → 3,897 (198 merges). Player rows (200,450), games (20,045), every stat line, and every tournament's games and team records are identical. Nobody is in the same game twice.
+  - Taeyoon has 265 games on one page, Kratos 170, Vox 75; zaycear 2 and Twendddy 29 stay two people. Peyz's head-to-head list shows one Taeyoon.
+  - Step 0 checked every game of the `name:` ids: 186 point to exactly one player, `HM CKZ1` is two people, as expected. One row of the 1,031 couldn't be checked (a game of `NCP Nangning`; the other 11 agree).
+  - If a main id ever has no games left in the data, its second id still moves to it, so the page keeps its address.
+
+  **Left for a later decision:** 10 `name:` ids whose Leaguepedia page was renamed (the plan expected 11): ALMO 2 47 = akostas47, ABV Beanloard = Beanlord, KGA Darky = Darky, VES Densygekame = DenSygeKamel69, HNS Rumi = Fluid, KYP Gh0st = Gh0st, ICON Intioo = Intio, VVV Marb = Marbirius, TOG Sotse = Sotsy, EPT Valy1c = Zarcon. `find_double_ids.py` prints the details.
+
+  **The plan**
 
   **Context**
 
@@ -275,7 +288,7 @@ Was planned as a separate Projection page; built as a player-page tab instead, a
 
   **Left out on purpose**
 
-  - 11 more `name:` ids where Leaguepedia renamed the page (e.g. "Beanloard" / "Beanlord"): `find_double_ids.py` will list them for a later decision.
+  - 11 more `name:` ids where Leaguepedia renamed the page (e.g. "Beanloard" / "Beanlord"): `find_double_ids.py` will list them for a later decision. (It finds 10, see Result.)
 
   **Verification**
 
@@ -295,7 +308,7 @@ Was planned as a separate Projection page; built as a player-page tab instead, a
 - [ ] Replace the chart's bar tooltips (plain SVG `<title>`, which is slow to appear and doesn't work on a phone) with a custom tooltip that shows right away on hover and opens on tap
 - [ ] Champion icons (optional, only from a free source that's OK to use)
 - [ ] Basic page titles and a favicon
-- [ ] Check the site size stays (Phase 1 output is ~83 MB of JSON in 4,095 player files, ~20 KB each; most of it is the opponent info repeated in every game. Fine for Pages, but re-check)
+- [ ] Check the site size stays (Phase 1 output was ~83 MB of JSON in 4,095 player files, ~20 KB each, 3,897 files since the merge; most of it is the opponent info repeated in every game. Fine for Pages, but re-check)
 - [ ] Google Drive as a bonus: the new year's CSV is already tried once per run; refreshing a year we already have isn't built. Owner's decision 2026-12-23: refresh an existing CSV **at most once a month**, to keep `lol-stats-data` small (each refresh adds about 24 MB for good, so ~290 MB a year)
 
 ## Phase 10 — Projection v2

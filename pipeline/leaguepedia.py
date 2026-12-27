@@ -23,12 +23,15 @@ class LeaguepediaError(RuntimeError):
     """Leaguepedia didn't give us usable data, even after waiting and retrying."""
 
 
-def _get_page(params: dict) -> list[dict]:
+def _get_page(params: dict, post: bool = False) -> list[dict]:
     """One page of rows. Waits and retries on the speed limit and on network trouble."""
     problem = ""
     for attempt in range(1, MAX_TRIES + 1):
         try:
-            response = requests.get(API, params=params, headers={"User-Agent": USER_AGENT}, timeout=60)
+            if post:
+                response = requests.post(API, data=params, headers={"User-Agent": USER_AGENT}, timeout=60)
+            else:
+                response = requests.get(API, params=params, headers={"User-Agent": USER_AGENT}, timeout=60)
             response.raise_for_status()
             answer = response.json()
         except requests.RequestException as error:  # no connection, blocked, or a web page instead of data
@@ -45,8 +48,12 @@ def _get_page(params: dict) -> list[dict]:
     raise LeaguepediaError(f"Leaguepedia query failed: {problem}")
 
 
-def query(tables: str, fields: str, where: str, order_by: str, join_on: str = "", group_by: str = "") -> list[dict]:
-    """Every row of a query, page by page. `order_by` must give a fixed order, or pages could overlap."""
+def query(tables: str, fields: str, where: str, order_by: str, join_on: str = "", group_by: str = "",
+          post: bool = False) -> list[dict]:
+    """Every row of a query, page by page. `order_by` must give a fixed order, or pages could overlap.
+
+    `post=True` sends the question in the request's body instead of in the web address, for long questions.
+    """
     params = {"action": "cargoquery", "format": "json", "limit": PAGE_SIZE,
               "tables": tables, "fields": fields, "where": where, "order_by": order_by}
     if join_on:
@@ -55,7 +62,7 @@ def query(tables: str, fields: str, where: str, order_by: str, join_on: str = ""
         params["group_by"] = group_by
     rows: list[dict] = []
     while True:
-        page = _get_page({**params, "offset": len(rows)})
+        page = _get_page({**params, "offset": len(rows)}, post)
         rows += page
         if len(page) < PAGE_SIZE:
             return rows

@@ -76,6 +76,13 @@ def test_a_wrong_question_is_not_repeated(monkeypatch, waits):
     assert waits == []
 
 
+def test_a_long_question_goes_in_the_body(monkeypatch, waits):
+    api = FakeApi(page(500), page(1))
+    monkeypatch.setattr(leaguepedia.requests, "post", lambda url, data, headers, timeout: api(url, data, headers, timeout))
+    assert len(leaguepedia.query("T", "f", "w", "o", post=True)) == 501
+    assert api.offsets == [0, 500]
+
+
 # ---- matching names ----
 
 def our_game(gameid: str, date: str, names: list[str], league: str = "LCK", kills: int = 1) -> pd.DataFrame:
