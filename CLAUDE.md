@@ -5,22 +5,22 @@ A free website for League of Legends **pro play** stats. A Python job runs once 
 **Current status and the next task are in PROGRESS.md → Status. Read it first.** Phases 0 to 7 are done (0, 1, 2, 2.5, 2.6, 3, 4, 4.5, 4.6, 5, 6, 7): `pipeline/` and `site/` (router, search, player page with tabs, tournaments, Line Checker) exist. The daily workflow (`.github/workflows/daily.yml`) is part of Phase 8.
 
 ## GitHub remote (important)
-The repo is https://github.com/Omer-Brohi/lol-stats. This Mac also has a second GitHub account (`brohidev`) saved, so the remote URL **must keep the username in it**: `https://Omer-Brohi@github.com/Omer-Brohi/lol-stats.git`. Don't change it to the plain URL, and never push as `brohidev`.
+The repo is https://github.com/lolprostats/lolprostats.github.io, owned by the organization `lolprostats` (moved in December 2026; it was `Omer-Brohi/lol-stats`). The folder on this Mac is still called `lol-stats`. This Mac also has a second GitHub account (`brohidev`) saved, so the remote URL **must keep the username in it**: `https://Omer-Brohi@github.com/lolprostats/lolprostats.github.io.git`. Don't change it to the plain URL, and never push as `brohidev`.
 
 ## Site address
-- The live site is at https://omer-brohi.github.io/lol-stats/ (since 26 Dec 2026). It sits in a `/lol-stats/` folder, so `base` in `site/vite.config.ts` is `/lol-stats/`, on this Mac too. If the repo is ever renamed, change `base` to match.
-- In site code, never write a path that starts with `/`. Use `import.meta.env.BASE_URL` (as `data.ts` does), or the file won't be found on GitHub Pages.
+- The live site is at https://lolprostats.github.io (the old address, omer-brohi.github.io/lol-stats, no longer works). It sits at the top of the domain because the repo is named `<organization>.github.io`, so `base` in `site/vite.config.ts` is `/`, on this Mac too. If the repo or the organization is ever renamed, the address changes; with any other kind of repo name, `base` must be `/<repo name>/`.
+- In site code, never write a path that starts with `/`. Use `import.meta.env.BASE_URL` (as `data.ts` does), so the site keeps working if `base` ever changes.
 
 ## Private history repo (`lol-stats-data`)
-- https://github.com/Omer-Brohi/lol-stats-data holds the CSVs (gzipped, `raw/`) and `data/leaguepedia/` (`leaguepedia/`), because GitHub's computers start empty every day. **It must stay private** (Oracle's Elixir gives no clear permission to redistribute). On this Mac it's `../lol-stats-data`, **next to** this folder, never inside it.
+- https://github.com/Omer-Brohi/lol-stats-data (still under the owner's own account, not the organization) holds the CSVs (gzipped, `raw/`) and `data/leaguepedia/` (`leaguepedia/`), because GitHub's computers start empty every day. **It must stay private** (Oracle's Elixir gives no clear permission to redistribute). On this Mac it's `../lol-stats-data`, **next to** this folder, never inside it.
 - `pipeline/history.py load` runs before `run.py`, `save` after it. `load` never replaces something newer. `save` checks everything first and stops if a file is under 90% of its saved size, and it never force-pushes.
-- The daily job gets in with a **deploy key** that opens only that repo (read/write). Private half: the secret `HISTORY_DEPLOY_KEY` in `lol-stats`, plus `~/.ssh/lol-stats-data-deploy` on this Mac. Never print, open or commit it. If it leaks: delete the key on GitHub and make a new pair.
+- The daily job gets in with a **deploy key** that opens only that repo (read/write). Private half: the secret `HISTORY_DEPLOY_KEY` in `lolprostats/lolprostats.github.io`, plus `~/.ssh/lol-stats-data-deploy` on this Mac. Never print, open or commit it. If it leaks: delete the key on GitHub and make a new pair.
 
 ## Daily workflow (`.github/workflows/daily.yml`)
 - Every day at 09:17 UTC, plus the "Run workflow" button. One run at a time. Four jobs, each with only the permissions it needs: `update` (build), `deploy` (Pages), `keepalive`, `report`.
 - The deploy key is only used by the two checkouts of `lol-stats-data`. The first forgets it right away, so installed packages can't read it. The second, which can write, comes after the tests, the pipeline and the build have passed.
 - The only upload is `site/dist`. **Never add an artifact or cache of `data/` or the history** (this repo is public), and never print their contents.
-- `keepalive` makes an empty commit after 45 days without one, because GitHub turns schedules off after 60 quiet days. `report` opens a "Daily update failed" issue or comments on the open one.
+- `keepalive` makes an empty commit after 45 days without one, because GitHub turns schedules off after 60 quiet days. `report` opens a "Daily update failed" issue or comments on the open one. The issue is assigned to `Omer-Brohi` by name, because GitHub can't assign issues to an organization.
 - Actions are pinned to exact commits. To update one, use the commit of its new release tag and change the version comment too.
 
 ## Who you're working with
@@ -153,7 +153,7 @@ python pipeline/analysis/dispersion.py   # dispersion check (Poisson vs negative
 python pipeline/analysis/match_leaguepedia.py   # rebuild leaguepedia_map.json, e.g. once a split (~20 min, needs the CSVs)
 pytest pipeline/tests
 cd site && npm install
-npm run dev                     # local site at http://localhost:5173/lol-stats/
+npm run dev                     # local site at http://localhost:5173/
 npm test                        # Vitest
 npm run model                   # teams.json + backtest.json for the Line Checker (after run.py; ~15 s)
 npm run model -- --tune         # also compare settings and fit r (prints only)

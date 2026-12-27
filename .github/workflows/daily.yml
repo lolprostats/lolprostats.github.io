@@ -24,10 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60 # normally much shorter; Leaguepedia sometimes makes us wait
     permissions:
-      contents: read # read lol-stats. Writing to lol-stats-data needs the deploy key instead
+      contents: read # read this repo. Writing to lol-stats-data needs the deploy key instead
     steps:
       # The two repos go side by side, as on the Mac
-      - name: Get lol-stats (public)
+      - name: Get the code (this repo, public)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: lol-stats
@@ -136,7 +136,7 @@ jobs:
     permissions:
       contents: write # push the empty commit
     steps:
-      - name: Get lol-stats
+      - name: Get the code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
@@ -169,7 +169,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          OWNER: ${{ github.repository_owner }}
+          ASSIGNEE: Omer-Brohi # a person: the repo's owner is an organization, and GitHub can't assign issues to one
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           UPDATE: ${{ needs.update.result }}
           DEPLOY: ${{ needs.deploy.result }}
@@ -193,5 +193,5 @@ jobs:
           if [ -n "$number" ]; then
             gh issue comment "$number" --body-file message.md
           else
-            gh issue create --title "$title" --body-file message.md --assignee "$OWNER"
+            gh issue create --title "$title" --body-file message.md --assignee "$ASSIGNEE"
           fi

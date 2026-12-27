@@ -1,5 +1,7 @@
 # LoL Pro Stats
 
+**Live site:** https://lolprostats.github.io
+
 A free website with League of Legends **pro play** stats: recent games per player, champion stats,
 head-to-head records, domestic vs international splits, tournament pages and a simple projection tool.
 
@@ -22,7 +24,7 @@ cd site && npm install
 
 Every time:
 ```bash
-cd site && npm run dev        # site at http://localhost:5173/lol-stats/
+cd site && npm run dev        # site at http://localhost:5173/
 ```
 
 Build the data with `python pipeline/run.py` and then `npm run model` (in `site/`). Tests: `pytest pipeline/tests`

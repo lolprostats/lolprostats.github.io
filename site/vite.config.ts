@@ -3,7 +3,8 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // GitHub Pages serves the site from /<repo name>/, not from the top of the domain. Must match the repo's name.
-  base: '/lol-stats/',
+  // The repo is called <organization>.github.io, so GitHub Pages serves the site from the top of the domain.
+  // With any other repo name this would have to be '/<repo name>/'.
+  base: '/',
   plugins: [react()],
 })
