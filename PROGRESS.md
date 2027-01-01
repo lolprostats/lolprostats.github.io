@@ -3,7 +3,9 @@
 Tick items as they're finished (`- [x]`). Do them in order. Update the Status section at the end of every session.
 
 ## Status (last updated 2026-12-31)
-**Latest:** Phase 9 item 1 is finished: players with two ids are joined into one page. The first 198 merges (2026-12-27) took the player files from 4,095 to 3,897, and the 10 renamed players (2026-12-31) from 3,897 to 3,887, with every game and stat line unchanged. 110 pytest and 132 Vitest tests pass.
+**Latest:** Phase 9 item 2 is finished (2026-12-31): the series-view explanation on the player page is now a "What is series view?" line that opens and closes. Site code only; 132 Vitest tests pass.
+
+**Before that:** Phase 9 item 1 is finished: players with two ids are joined into one page. The first 198 merges (2026-12-27) took the player files from 4,095 to 3,897, and the 10 renamed players (2026-12-31) from 3,897 to 3,887, with every game and stat line unchanged. 110 pytest and 132 Vitest tests pass.
 
 **Before that:** The repo moved to the organization `lolprostats` and is now https://github.com/lolprostats/lolprostats.github.io, so the site's address is https://lolprostats.github.io (no `/lol-stats/`). The first "Daily update" run after the move (run #4, 2026-12-27, started with the button) was green and the site works there. The first "Daily update" run on GitHub (2026-12-26, started with the button) passed every step in 2 min 58 s. The fail-on-purpose test (same day) worked: nothing was deployed, the site stayed up, and the owner got an issue and emails. The first run started by the schedule (2026-12-26, before the move) was green too. Not seen yet: the keepalive commit.
 
@@ -34,7 +36,7 @@ Tick items as they're finished (`- [x]`). Do them in order. Update the Status se
 - A player's role in `teams.json` comes from their player file (latest role), so the rare role swap is counted under the newer role.
 
 **Next session: do exactly this**
-1. Phase 9 item 2 (collapsible series-view explanation)
+1. Phase 9 item 3 (works well on a phone)
 
 The keepalive item stays open until its first empty commit (after 45 quiet days).
 
@@ -302,7 +304,8 @@ Was planned as a separate Projection page; built as a player-page tab instead, a
   - LPL games have no shared id: pair them by start time (5 minutes either way) + scoreboard, as `match_leaguepedia.py` does.
   - `run.py` also asks Leaguepedia for new games, so compare before and after the merge inside one run, not against older JSON files.
 
-- [ ] Make the player page's series-view explanation (the paragraph under Show / Count by / Format) collapsible, e.g. a short "What is series view?" toggle, so the top block is shorter in narrow windows
+- [x] Make the player page's series-view explanation (the paragraph under Show / Count by / Format) collapsible, e.g. a short "What is series view?" toggle, so the top block is shorter in narrow windows (2026-12-31)
+  - It starts closed. The closed line still shows how many maps are left out ("What is series view? · 13 of this player's maps left out"), or only "What is series view?" if there are none
 - [ ] Works well on a phone (tables scroll, tap targets big enough)
 - [ ] Replace the chart's bar tooltips (plain SVG `<title>`, which is slow to appear and doesn't work on a phone) with a custom tooltip that shows right away on hover and opens on tap
 - [ ] Champion icons (optional, only from a free source that's OK to use)

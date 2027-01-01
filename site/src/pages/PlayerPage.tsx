@@ -104,6 +104,7 @@ function PlayerView({ file }: { file: string }) {
   const avg = averages(shown)
   const latest = player.games[0]
   const bars = makeBars(units, mode, stat)
+  const leftOut = leftOutGames(player.games) // Bo1 / unclear-format maps, which series view can't show
   const emptyText = seriesView || format !== 'all'
     ? 'No Bo3 / Bo5 games match these choices. Try "Per map" or "All formats".'
     : scope !== 'all'
@@ -180,12 +181,15 @@ function PlayerView({ file }: { file: string }) {
       </div>
 
       {seriesView && (
-        <p className="muted small">
-          Series view: each bar is one Bo3 / Bo5 series, with the stat added up over the maps chosen
-          {mode === 'auto' && ' (Bo3: maps 1+2, Bo5: maps 1-3)'}. "Last {range === 'all' ? 'N' : range}" counts series, not maps.{' '}
-          {leftOutGames(player.games)} of this player's maps are left out because they were Bo1 (or the series format is unclear).
-          The table lists every map of the series shown.
-        </p>
+        <details className="series-help muted small">
+          <summary>What is series view?{leftOut > 0 && ` · ${leftOut} of this player's maps left out`}</summary>
+          <p>
+            Each bar is one Bo3 / Bo5 series, with the stat added up over the maps chosen
+            {mode === 'auto' && ' (Bo3: maps 1+2, Bo5: maps 1-3)'}. "Last {range === 'all' ? 'N' : range}" counts series, not maps.{' '}
+            {leftOut} of this player's maps are left out because they were Bo1 (or the series format is unclear).
+            The table lists every map of the series shown.
+          </p>
+        </details>
       )}
       {units.length < wanted && units.length > 0 && (
         <p className="note">Only {units.length} {unitName === 'series' ? 'series' : units.length === 1 ? 'game' : 'games'} on record{format !== 'all' ? ` for ${format}` : ''}, so these numbers are a small sample.</p>

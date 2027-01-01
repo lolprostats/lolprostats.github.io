@@ -179,6 +179,8 @@ tfoot td { font-weight: 600; background: var(--surface); }
 .verdict.none strong { color: var(--muted); }
 .sample { margin: 0.5rem 0; }
 .note.warn { border-left-color: var(--loss); }
+.series-help summary { cursor: pointer; padding: 0.6rem 0; }
+.series-help p { margin: 0 0 0.75rem; }
 .breakdown { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.5rem 1rem; margin: 0.75rem 0; }
 .breakdown summary { cursor: pointer; font-weight: 600; }
 .breakdown ul { margin: 0.5rem 0 0.25rem; padding-left: 1.2rem; }
