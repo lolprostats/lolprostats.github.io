@@ -2,8 +2,8 @@
 
 Tick items as they're finished (`- [x]`). Do them in order. Update the Status section at the end of every session.
 
-## Status (last updated 2026-12-27)
-**Latest:** Phase 9 item 1 is built (2026-12-27): players with two ids are joined into one page, 4,095 → 3,897 player files, with every game and stat line unchanged. 110 pytest and 132 Vitest tests pass.
+## Status (last updated 2026-12-31)
+**Latest:** Phase 9 item 1 is finished: players with two ids are joined into one page. The first 198 merges (2026-12-27) took the player files from 4,095 to 3,897, and the 10 renamed players (2026-12-31) from 3,897 to 3,887, with every game and stat line unchanged. 110 pytest and 132 Vitest tests pass.
 
 **Before that:** The repo moved to the organization `lolprostats` and is now https://github.com/lolprostats/lolprostats.github.io, so the site's address is https://lolprostats.github.io (no `/lol-stats/`). The first "Daily update" run after the move (run #4, 2026-12-27, started with the button) was green and the site works there. The first "Daily update" run on GitHub (2026-12-26, started with the button) passed every step in 2 min 58 s. The fail-on-purpose test (same day) worked: nothing was deployed, the site stayed up, and the owner got an issue and emails. The first run started by the schedule (2026-12-26, before the move) was green too. Not seen yet: the keepalive commit.
 
@@ -34,8 +34,7 @@ Tick items as they're finished (`- [x]`). Do them in order. Update the Status se
 - A player's role in `teams.json` comes from their player file (latest role), so the rare role swap is counted under the newer role.
 
 **Next session: do exactly this**
-1. Owner decides on the 10 renamed pages (Phase 9 item 1, "Left for a later decision"). Accepted ones go into `merge` in `pipeline/merged_players.json`
-2. Phase 9 item 2 (collapsible series-view explanation)
+1. Phase 9 item 2 (collapsible series-view explanation)
 
 The keepalive item stays open until its first empty commit (after 45 quiet days).
 
@@ -218,7 +217,7 @@ Was planned as a separate Projection page; built as a player-page tab instead, a
   - Step 0 checked every game of the `name:` ids: 186 point to exactly one player, `HM CKZ1` is two people, as expected. One row of the 1,031 couldn't be checked (a game of `NCP Nangning`; the other 11 agree).
   - If a main id ever has no games left in the data, its second id still moves to it, so the page keeps its address.
 
-  **Left for a later decision:** 10 `name:` ids whose Leaguepedia page was renamed (the plan expected 11): ALMO 2 47 = akostas47, ABV Beanloard = Beanlord, KGA Darky = Darky, VES Densygekame = DenSygeKamel69, HNS Rumi = Fluid, KYP Gh0st = Gh0st, ICON Intioo = Intio, VVV Marb = Marbirius, TOG Sotse = Sotsy, EPT Valy1c = Zarcon. `find_double_ids.py` prints the details.
+  **Left for a later decision → done (2026-12-31, owner's decision: merge all 10).** Same check as above, on the same data: player files 3,897 → 3,887, 54 player rows moved to the main ids, player rows (200,450), games (20,045), stat lines and tournament records identical, nobody in the same game twice. These are the 10 `name:` ids whose Leaguepedia page was renamed (the plan expected 11): ALMO 2 47 = akostas47, ABV Beanloard = Beanlord, KGA Darky = Darky, VES Densygekame = DenSygeKamel69, HNS Rumi = Fluid, KYP Gh0st = Gh0st, ICON Intioo = Intio, VVV Marb = Marbirius, TOG Sotse = Sotsy, EPT Valy1c = Zarcon. In every pair the role is the same and Leaguepedia sends both names to one player page. Darky has the thinnest evidence: Leaguepedia's team history doesn't list KrabbelGruppeAlpha.
 
   **The plan**
 
@@ -308,7 +307,7 @@ Was planned as a separate Projection page; built as a player-page tab instead, a
 - [ ] Replace the chart's bar tooltips (plain SVG `<title>`, which is slow to appear and doesn't work on a phone) with a custom tooltip that shows right away on hover and opens on tap
 - [ ] Champion icons (optional, only from a free source that's OK to use)
 - [ ] Basic page titles and a favicon
-- [ ] Check the site size stays (Phase 1 output was ~83 MB of JSON in 4,095 player files, ~20 KB each, 3,897 files since the merge; most of it is the opponent info repeated in every game. Fine for Pages, but re-check)
+- [ ] Check the site size stays (Phase 1 output was ~83 MB of JSON in 4,095 player files, ~20 KB each, 3,887 files since the merges; most of it is the opponent info repeated in every game. Fine for Pages, but re-check)
 - [ ] Google Drive as a bonus: the new year's CSV is already tried once per run; refreshing a year we already have isn't built. Owner's decision 2026-12-23: refresh an existing CSV **at most once a month**, to keep `lol-stats-data` small (each refresh adds about 24 MB for good, so ~290 MB a year)
 
 ## Phase 10 — Projection v2
